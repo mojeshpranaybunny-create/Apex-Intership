@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Advanced JavaScript Project</title>
+
+<style>
+
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+/* BODY */
+
+body{
+    background:#0f172a;
+    color:white;
+}
+
+/* HEADER */
+
+header{
+    background:#111827;
+    padding:20px;
+    text-align:center;
+}
+
+header h1{
+    font-size:40px;
+}
+
+/* MAIN CONTAINER */
+
+.container{
+    width:90%;
+    margin:auto;
+    padding:30px 0;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+/* CARD */
+
+.card{
+    background:#1e293b;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* QUIZ */
+
+.card h2{
+    margin-bottom:20px;
+    color:#38bdf8;
+}
+
+.question{
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+.option{
+    display:block;
+    background:#334155;
+    padding:12px;
+    margin-bottom:12px;
+    border-radius:5px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.option:hover{
+    background:#475569;
+}
+
+/* BUTTON */
+
+button{
+    background:#38bdf8;
+    border:none;
+    padding:12px 20px;
+    color:#0f172a;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+button:hover{
+    background:#0ea5e9;
+}
+
+/* RESULT */
+
+#result{
+    margin-top:20px;
+    font-size:22px;
+    color:#22c55e;
+}
+
+/* API SECTION */
+
+.api-data{
+    background:#334155;
+    padding:20px;
+    border-radius:8px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:#111827;
+    margin-top:20px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:900px){
+
+    .container{
+        grid-template-columns:1fr;
+    }
+
+    header h1{
+        font-size:32px;
+    }
+}
+
+@media(max-width:600px){
+
+    .question{
+        font-size:18px;
+    }
+
+    button{
+        width:100%;
+    }
+
+    header h1{
+        font-size:26px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <h1>Advanced Styling & JavaScript</h1>
+
+</header>
+
+<!-- MAIN CONTENT -->
+
+<div class="container">
+
+    <!-- QUIZ SECTION -->
+
+    <div class="card">
+
+        <h2>Interactive Quiz</h2>
+
+        <div id="quiz">
+
+            <div class="question">
+                What does HTML stand for?
+            </div>
+
+            <label class="option">
+                <input type="radio" name="q1" value="0">
+                Hyper Tool Markup Language
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q1" value="1">
+                Hyper Text Markup Language
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q1" value="0">
+                Home Text Markup Language
+            </label>
+
+            <div class="question">
+                Which language is used for styling web pages?
+            </div>
+
+            <label class="option">
+                <input type="radio" name="q2" value="1">
+                CSS
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q2" value="0">
+                Python
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q2" value="0">
+                Java
+            </label>
+
+            <div class="question">
+                Which JavaScript method is used to fetch API data?
+            </div>
+
+            <label class="option">
+                <input type="radio" name="q3" value="1">
+                fetch()
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q3" value="0">
+                getData()
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q3" value="0">
+                api()
+            </label>
+
+            <button onclick="checkQuiz()">
+                Submit Quiz
+            </button>
+
+            <div id="result"></div>
+
+        </div>
+
+    </div>
+
+    <!-- API SECTION -->
+
+    <div class="card">
+
+        <h2>Random Joke API</h2>
+
+        <button onclick="getJoke()">
+            Get Joke
+        </button>
+
+        <div class="api-data" id="jokeBox">
+
+            Click the button to load a joke.
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+    Advanced HTML CSS JavaScript Project
+
+</footer>
+
+<script>
+
+/* QUIZ FUNCTION */
+
+function checkQuiz(){
+
+    let score = 0;
+
+    const answers = document.querySelectorAll("input[type='radio']:checked");
+
+    answers.forEach(answer => {
+        score += Number(answer.value);
+    });
+
+    document.getElementById("result").innerHTML =
+        "Your Score : " + score + " / 3";
+}
+
+
+/* FETCH API */
+
+async function getJoke(){
+
+    const jokeBox = document.getElementById("jokeBox");
+
+    jokeBox.innerHTML = "Loading joke...";
+
+    try{
+
+        const response = await fetch(
+            "https://official-joke-api.appspot.com/random_joke"
+        );
+
+        const data = await response.json();
+
+        jokeBox.innerHTML = `
+            <strong>${data.setup}</strong>
+            <br><br>
+            ${data.punchline}
+        `;
+
+    }
+
+    catch(error){
+
+        jokeBox.innerHTML =
+            "Failed to load joke. Please try again.";
+
+    }
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Full Web Development Project</title>
+
+<style>
+
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+/* BODY */
+
+body{
+    background:#f1f5f9;
+    color:#111827;
+}
+
+/* NAVBAR */
+
+nav{
+    background:#0f172a;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    position:sticky;
+    top:0;
+}
+
+nav h1{
+    color:#38bdf8;
+}
+
+nav ul{
+    display:flex;
+    gap:20px;
+    list-style:none;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* HERO */
+
+.hero{
+    height:60vh;
+    background:linear-gradient(to right,#0f172a,#1e293b);
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero h2{
+    font-size:50px;
+}
+
+.hero p{
+    margin-top:15px;
+    max-width:700px;
+    line-height:1.7;
+}
+
+/* SECTION */
+
+section{
+    padding:60px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:35px;
+    color:#0f172a;
+}
+
+/* GRID */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+/* CARD */
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* CONTACT FORM */
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input,
+textarea,
+select{
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+textarea{
+    resize:none;
+    height:120px;
+}
+
+/* BUTTON */
+
+button{
+    padding:12px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+/* TODO */
+
+.todo-container{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.todo-container input{
+    flex:1;
+}
+
+.task{
+    background:#e2e8f0;
+    padding:12px;
+    margin-top:10px;
+    border-radius:5px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* PRODUCT */
+
+.controls{
+    display:flex;
+    gap:15px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+}
+
+.product{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* FOOTER */
+
+footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav ul{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero h2{
+        font-size:35px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <h1>My Portfolio</h1>
+
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#todo">To-Do</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+</nav>
+
+<!-- HERO -->
+
+<div class="hero">
+
+    <h2>Hello, I'm Web Developer</h2>
+
+    <p>
+        I build responsive websites using HTML, CSS, and JavaScript.
+    </p>
+
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <h2 class="section-title">About Me</h2>
+
+    <div class="card">
+
+        <p>
+            Passionate frontend developer skilled in responsive web design,
+            JavaScript projects, and UI development.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+    <h2 class="section-title">Projects</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Portfolio Website</h3>
+            <p>Responsive personal portfolio project.</p>
+        </div>
+
+        <div class="card">
+            <h3>To-Do App</h3>
+            <p>Task manager using local storage.</p>
+        </div>
+
+        <div class="card">
+            <h3>Product Filter App</h3>
+            <p>Dynamic filtering and sorting system.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TODO APP -->
+
+<section id="todo">
+
+    <h2 class="section-title">To-Do App</h2>
+
+    <div class="card">
+
+        <div class="todo-container">
+
+            <input type="text" id="taskInput" placeholder="Enter task">
+
+            <button onclick="addTask()">
+                Add
+            </button>
+
+        </div>
+
+        <div id="taskList"></div>
+
+    </div>
+
+</section>
+
+<!-- PRODUCT FILTER -->
+
+<section id="products">
+
+    <h2 class="section-title">Product Filter</h2>
+
+    <div class="controls">
+
+        <select id="categoryFilter" onchange="filterProducts()">
+
+            <option value="all">All Categories</option>
+            <option value="mobile">Mobile</option>
+            <option value="laptop">Laptop</option>
+
+        </select>
+
+        <select id="sortOption" onchange="sortProducts()">
+
+            <option value="default">Sort By</option>
+            <option value="high">High Rating</option>
+            <option value="low">Low Rating</option>
+
+        </select>
+
+    </div>
+
+    <div class="grid" id="productContainer"></div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <h2 class="section-title">Contact</h2>
+
+    <div class="card">
+
+        <form>
+
+            <input type="text" placeholder="Your Name">
+
+            <input type="email" placeholder="Your Email">
+
+            <textarea placeholder="Your Message"></textarea>
+
+            <button type="submit">
+                Send Message
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    Full Project Implementation using HTML CSS JavaScript
+
+</footer>
+
+<script>
+
+/* TODO LOCAL STORAGE */
+
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+function displayTasks(){
+
+    const taskList = document.getElementById("taskList");
+
+    taskList.innerHTML = "";
+
+    tasks.forEach((task,index)=>{
+
+        const div = document.createElement("div");
+
+        div.classList.add("task");
+
+        div.innerHTML = `
+            <span>${task}</span>
+
+            <button onclick="deleteTask(${index})">
+                Delete
+            </button>
+        `;
+
+        taskList.appendChild(div);
+
+    });
+}
+
+function addTask(){
+
+    const input = document.getElementById("taskInput");
+
+    if(input.value.trim() === "") return;
+
+    tasks.push(input.value);
+
+    localStorage.setItem("tasks",JSON.stringify(tasks));
+
+    input.value = "";
+
+    displayTasks();
+}
+
+function deleteTask(index){
+
+    tasks.splice(index,1);
+
+    localStorage.setItem("tasks",JSON.stringify(tasks));
+
+    displayTasks();
+}
+
+displayTasks();
+
+
+/* PRODUCT FILTER */
+
+const products = [
+
+    {
+        name:"iPhone",
+        category:"mobile",
+        rating:5
+    },
+
+    {
+        name:"Samsung",
+        category:"mobile",
+        rating:4
+    },
+
+    {
+        name:"MacBook",
+        category:"laptop",
+        rating:5
+    },
+
+    {
+        name:"Dell Laptop",
+        category:"laptop",
+        rating:3
+    }
+];
+
+let filteredProducts = [...products];
+
+function renderProducts(){
+
+    const container = document.getElementById("productContainer");
+
+    container.innerHTML = "";
+
+    filteredProducts.forEach(product=>{
+
+        const div = document.createElement("div");
+
+        div.classList.add("product");
+
+        div.innerHTML = `
+            <h3>${product.name}</h3>
+            <p>Category : ${product.category}</p>
+            <p>Rating : ${product.rating}</p>
+        `;
+
+        container.appendChild(div);
+
+    });
+}
+
+function filterProducts(){
+
+    const category =
+        document.getElementById("categoryFilter").value;
+
+    if(category === "all"){
+
+        filteredProducts = [...products];
+
+    }
+    else{
+
+        filteredProducts =
+            products.filter(
+                product => product.category === category
+            );
+    }
+
+    renderProducts();
+}
+
+function sortProducts(){
+
+    const option =
+        document.getElementById("sortOption").value;
+
+    if(option === "high"){
+
+        filteredProducts.sort((a,b)=>b.rating-a.rating);
+
+    }
+    else if(option === "low"){
+
+        filteredProducts.sort((a,b)=>a.rating-b.rating);
+    }
+
+    renderProducts();
+}
+
+renderProducts();
+
+</script>
+
+</body>
+</html>

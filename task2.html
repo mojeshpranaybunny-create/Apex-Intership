@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Intermediate Web Project</title>
+
+<style>
+
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+/* BODY */
+
+body{
+    background:#f1f5f9;
+}
+
+/* NAVIGATION USING FLEXBOX */
+
+nav{
+    background:#0f172a;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    flex-wrap:wrap;
+}
+
+nav h1{
+    font-size:28px;
+}
+
+nav ul{
+    display:flex;
+    gap:20px;
+    list-style:none;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* MAIN GRID LAYOUT */
+
+.container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    padding:40px;
+}
+
+/* CARD */
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* HEADINGS */
+
+.card h2{
+    margin-bottom:20px;
+    color:#0f172a;
+}
+
+/* FORM */
+
+form{
+    display:flex;
+    flex-direction:column;
+}
+
+input,
+textarea{
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:15px;
+}
+
+textarea{
+    resize:none;
+    height:120px;
+}
+
+/* BUTTON */
+
+button{
+    padding:12px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+/* ERROR */
+
+.error{
+    color:red;
+    font-size:13px;
+    margin-top:-10px;
+    margin-bottom:10px;
+}
+
+/* TODO LIST */
+
+.todo-box{
+    display:flex;
+    gap:10px;
+}
+
+.todo-box input{
+    flex:1;
+}
+
+.task{
+    background:#e2e8f0;
+    margin-top:12px;
+    padding:12px;
+    border-radius:5px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* DELETE BUTTON */
+
+.delete-btn{
+    background:red;
+    padding:8px 12px;
+    font-size:14px;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:#0f172a;
+    color:white;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .container{
+        grid-template-columns:1fr;
+    }
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav ul{
+        flex-direction:column;
+        text-align:center;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <h1>Web Development</h1>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+
+</nav>
+
+<!-- MAIN CONTENT -->
+
+<div class="container">
+
+    <!-- CONTACT FORM -->
+
+    <div class="card">
+
+        <h2>Contact Form</h2>
+
+        <form id="contactForm">
+
+            <input type="text" id="name" placeholder="Enter Name">
+            <div class="error" id="nameError"></div>
+
+            <input type="email" id="email" placeholder="Enter Email">
+            <div class="error" id="emailError"></div>
+
+            <textarea id="message" placeholder="Enter Message"></textarea>
+            <div class="error" id="messageError"></div>
+
+            <button type="submit">Submit</button>
+
+        </form>
+
+    </div>
+
+    <!-- TODO LIST -->
+
+    <div class="card">
+
+        <h2>To-Do List</h2>
+
+        <div class="todo-box">
+
+            <input type="text" id="taskInput" placeholder="Add Task">
+
+            <button onclick="addTask()">
+                Add
+            </button>
+
+        </div>
+
+        <div id="taskList"></div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    Intermediate HTML CSS JavaScript Project
+</footer>
+
+<script>
+
+/* FORM VALIDATION */
+
+const form = document.getElementById("contactForm");
+
+form.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let valid = true;
+
+    // VALUES
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    // ERROR ELEMENTS
+
+    const nameError = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+    const messageError = document.getElementById("messageError");
+
+    // RESET ERRORS
+
+    nameError.innerHTML = "";
+    emailError.innerHTML = "";
+    messageError.innerHTML = "";
+
+    // NAME VALIDATION
+
+    if(name === ""){
+        nameError.innerHTML = "Name is required";
+        valid = false;
+    }
+
+    // EMAIL VALIDATION
+
+    const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    if(email === ""){
+        emailError.innerHTML = "Email is required";
+        valid = false;
+    }
+    else if(!email.match(emailPattern)){
+        emailError.innerHTML = "Enter valid email";
+        valid = false;
+    }
+
+    // MESSAGE VALIDATION
+
+    if(message === ""){
+        messageError.innerHTML = "Message is required";
+        valid = false;
+    }
+
+    // SUCCESS
+
+    if(valid){
+        alert("Form Submitted Successfully!");
+        form.reset();
+    }
+
+});
+
+
+/* DOM MANIPULATION - TODO LIST */
+
+function addTask(){
+
+    const taskInput = document.getElementById("taskInput");
+
+    const taskValue = taskInput.value.trim();
+
+    if(taskValue === ""){
+        alert("Please enter task");
+        return;
+    }
+
+    // CREATE TASK DIV
+
+    const taskDiv = document.createElement("div");
+
+    taskDiv.classList.add("task");
+
+    taskDiv.innerHTML = `
+        <span>${taskValue}</span>
+
+        <button class="delete-btn" onclick="removeTask(this)">
+            Delete
+        </button>
+    `;
+
+    document.getElementById("taskList").appendChild(taskDiv);
+
+    taskInput.value = "";
+}
+
+
+/* REMOVE TASK */
+
+function removeTask(button){
+
+    button.parentElement.remove();
+
+}
+
+</script>
+
+</body>
+</html>
